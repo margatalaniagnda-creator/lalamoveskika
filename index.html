@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Deités Boutique</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #faf1ef;
+    color: #5a3e36;
+  }
+
+  /* Moving text banner styles */
+  .moving-text {
+    background-color: #fbd3c6;
+    color: #7a564f;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.6rem 0;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+  }
+  .moving-text span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll-left 15s linear infinite;
+  }
+  @keyframes scroll-left {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  header {
+    background-color: #a97770;
+    padding: 1rem 2rem;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header .logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+  }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 600;
+  }
+  nav a:hover,
+  nav a.active {
+    text-decoration: underline;
+  }
+  nav {
+    display: flex;
+    gap: 1rem;
+  }
+
+  /* Sections styling */
+  section {
+    padding: 4rem 1rem 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* Hero Section */
+  #home.hero {
+    text-align: center;
+    background: #fbd3c6;
+    padding: 4rem 1rem 5rem;
+    border-radius: 10px;
+  }
+  #home.hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+  #home.hero p {
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    font-size: 1.1rem;
+  }
+  #home.hero .btn {
+    background-color: lightsalmon;
+  }
+  #home.hero .btn:hover {
+    background-color: #7a564f;
+  }
+
+  /* Category filter buttons */
+  #outfits .categories {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0 3rem;
+    flex-wrap: wrap;
+  }
+  .category-btn {
+    background: #fff0ea;
+    border: 2px solid #a97770;
+    color: #7a564f;
+    padding: 0.7rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .category-btn:hover {
+    background-color: #fbd3c6;
+  }
+  .category-btn.active {
+    background-color: #a97770;
+    color: #fff;
+  }
+
+  /* Outfit Gallery */
+  #gallery .outfit-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .outfit-card {
+    background: #fff0ea;
+    border-radius: 15px;
+    box-shadow: 0 0 10px #eac7ba;
+    width: 220px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  .outfit-card:hover {
+    transform: scale(1.05);
+  }
+  .outfit-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-bottom: 5px solid #a97770;
+  }
+  .outfit-info {
+    padding: 1rem;
+  }
+  .outfit-info h3 {
+    margin: 0.5rem 0;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.3rem;
+    color: #7a564f;
+  }
+  .outfit-info p {
+    font-size: 0.9rem;
+    color: #5a3e36;
+  }
+  .outfit-card.hide {
+    display: none;
+  }
+
+  /* About Us Section */
+  #about {
+    background-color: #fbd3c6;
+    border-radius: 10px;
+    text-align: center;
+  }
+  #about h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: #7a564f;
+  }
+  #about p {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: #5a3e36;
+  }
+
+  /* Contact Section */
+  #contact {
+    background-color: #fff0ea;
+    border-radius: 10px;
+    text-align: center;
+  }
+  #contact h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: #7a564f;
+  }
+  #contact p {
+    max-width: 650px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+    color: #5a3e36;
+  }
+  #contact form {
+    max-width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  #contact input, #contact textarea {
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #a97770;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  #contact button {
+    padding: 0.8rem;
+    background-color: #5a3e36;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  #contact button:hover {
+    background-color: #7a564f;
+  }
+
+  footer {
+    background-color: #a97770;
+    text-align: center;
+    color: white;
+    padding: 1.2rem 0;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Moving text banner -->
+  <div class="moving-text" aria-live="polite" aria-label="Announcements">
+    <span>✨ Check out the latest trendy outfits & exclusive collections! 🌟</span>
+  </div>
+
+  <header>
+    <div class="logo">Deités</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#outfits">Outfits</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home / Hero Section -->
+  <section id="home" class="hero">
+    <h1>Deités Collections</h1>
+    <p>Discover the latest trends and stylish outfits made just for you. Look fabulous every day with our exclusive collections.</p>
+    <button class="btn">Shop Now</button>
+  </section>
+
+  <!-- Outfits Category Filter -->
+  <section id="outfits" class="categories" aria-label="Outfit categories">
+    <button class="category-btn active" data-filter="all">All</button>
+    <button class="category-btn" data-filter="casual">Casual</button>
+    <button class="category-btn" data-filter="formal">Formal</button>
+    <button class="category-btn" data-filter="streetwear">Streetwear</button>
+    <button class="category-btn" data-filter="summer">Summer</button>
+    <button class="category-btn" data-filter="winter">Winter</button>
+  </section>
+
+  <!-- Gallery Section with outfits that get filtered -->
+  <section id="gallery" class="outfit-gallery" aria-label="Fashion outfit gallery">
+
+    <div class="outfit-card" data-category="casual">
+      <img src="haha.jpg" alt="Chic casual outfit" />
+      <div class="outfit-info">
+        <h3>Chic Casual</h3>
+        <p>Relaxed yet stylish look for everyday wear.</p>
+      </div>
+    </div>
+    <div class="outfit-card" data-category="casual">
+      <img src="k.jpg" alt="Chic casual outfit" />
+      <div class="outfit-info">
+        <h3>Chic Casual</h3>
+        <p>Relaxed yet stylish look for everyday wear.</p>
+      </div>
+    </div>
+    <div class="outfit-card" data-category="casual">
+      <img src="kk.jpg" alt="Chic casual outfit" />
+      <div class="outfit-info">
+        <h3>Chic Casual</h3>
+        <p>Relaxed yet stylish look for everyday wear.</p>
+      </div>
+    </div>
+
+    <div class="outfit-card" data-category="formal">
+      <img src="hahaha.jpg" alt="Elegant formal dress" />
+      <div class="outfit-info">
+        <h3>Elegant Formal</h3>
+        <p>Perfect for special occasions and events.</p>
+      </div>
+    </div>
+        <div class="outfit-card" data-category="formal">
+      <img src="wow.jpg" alt="Elegant formal dress" />
+      <div class="outfit-info">
+        <h3>Elegant Formal</h3>
+        <p>Perfect for special occasions and events.</p>
+      </div>
+    </div>
+        <div class="outfit-card" data-category="formal">
+      <img src="woww.jpg" alt="Elegant formal dress" />
+      <div class="outfit-info">
+        <h3>Elegant Formal</h3>
+        <p>Perfect for special occasions and events.</p>
+      </div>
+    </div>
+
+    <div class="outfit-card" data-category="streetwear">
+      <img src="hahahaha.jpg" alt="Trendy streetwear outfit" />
+      <div class="outfit-info">
+        <h3>Trendy Streetwear</h3>
+        <p>Bold and edgy styles for city vibes.</p>
+      </div>
+    </div>
+    <div class="outfit-card" data-category="streetwear">
+      <img src="wews.jpg" alt="Trendy streetwear outfit" />
+      <div class="outfit-info">
+        <h3>Trendy Streetwear</h3>
+        <p>Bold and edgy styles for city vibes.</p>
+      </div>
+    </div>
+<div class="outfit-card" data-category="streetwear">
+      <img src="wewss.jpg" alt="Trendy streetwear outfit" />
+      <div class="outfit-info">
+        <h3>Trendy Streetwear</h3>
+        <p>Bold and edgy styles for city vibes.</p>
+      </div>
+    </div>
+
+
+    <div class="outfit-card" data-category="summer">
+      <img src="okay.jpg" alt="Cool summer outfit" />
+      <div class="outfit-info">
+        <h3>Cool Summer</h3>
+        <p>Light and breezy looks for warm days.</p>
+      </div>
+    </div>
+    <div class="outfit-card" data-category="summer">
+      <img src="ge.jpg" alt="Cool summer outfit" />
+      <div class="outfit-info">
+        <h3>Cool Summer</h3>
+        <p>Light and breezy looks for warm days.</p>
+      </div>
+    </div>
+        <div class="outfit-card" data-category="summer">
+      <img src="loe.jpg" alt="Cool summer outfit" />
+      <div class="outfit-info">
+        <h3>Cool Summer</h3>
+        <p>Light and breezy looks for warm days.</p>
+      </div>
+    </div>
+
+    <div class="outfit-card" data-category="winter">
+      <img src="okayokay.jpg" alt="Cozy winter outfit" />
+      <div class="outfit-info">
+        <h3>Cozy Winter</h3>
+        <p>Stay warm and fashionable in the cold.</p>
+      </div>
+    </div>
+        <div class="outfit-card" data-category="winter">
+      <img src="okayi.jpg" alt="Cozy winter outfit" />
+      <div class="outfit-info">
+        <h3>Cozy Winter</h3>
+        <p>Stay warm and fashionable in the cold.</p>
+      </div>
+    </div>
+        <div class="outfit-card" data-category="winter">
+      <img src="okayii.jpg" alt="Cozy winter outfit" />
+      <div class="outfit-info">
+        <h3>Cozy Winter</h3>
+        <p>Stay warm and fashionable in the cold.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Welcome to Fashionista Boutique, where style meets elegance. We curate the latest trends in fashionable outfits, bringing you collections that make you look and feel amazing every day.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to get in touch? We'd love to hear from you!</p>
+    <form>
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2024 Fashionista Boutique. All rights reserved.
+  </footer>
+
+  <!-- Category Filtering JavaScript -->
+  <script>
+    const buttons = document.querySelectorAll('.category-btn');
+    const outfits = document.querySelectorAll('.outfit-card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        outfits.forEach(outfit => {
+          if (filter === 'all' || outfit.getAttribute('data-category') === filter) {
+            outfit.classList.remove('hide');
+          } else {
+            outfit.classList.add('hide');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
